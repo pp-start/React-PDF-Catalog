@@ -1,0 +1,32 @@
+<?php
+
+namespace PPStart\Catalog;
+
+class CreateDB
+{
+    use Connection;
+
+    protected \PDO $dbh;
+
+    public function __construct()
+    {
+        $dbh = $this->connect();
+        $this->dbh = $dbh;
+        $this->createDB();
+    }
+
+    public function createDB(): void
+    {
+        if (!($this->dbh instanceof \PDO)) {
+            return;
+        }
+
+        try {
+            $sql = file_get_contents('db.sql');
+            $this->dbh->exec($sql);
+            echo "SQL file executed successfully.";
+        } catch (\PDOException $e) {
+            echo "Error: " . $e->getMessage();
+        }
+    }
+}
