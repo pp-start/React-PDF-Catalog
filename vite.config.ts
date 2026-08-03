@@ -3,7 +3,6 @@ import react from '@vitejs/plugin-react'
 import nodePolyfills from 'rollup-plugin-node-polyfills'
 import type { Plugin } from 'vite' 
 
-// Ensure type of nodePolyfills is Plugin
 const nodePolyfillsPlugin: Plugin = nodePolyfills() as unknown as Plugin
 
 export default defineConfig(({ mode }) => {
@@ -30,7 +29,7 @@ export default defineConfig(({ mode }) => {
     },
     build: {
       rollupOptions: {
-        plugins: [nodePolyfillsPlugin], // ✅ flat array of Plugin
+        plugins: [nodePolyfillsPlugin],
       },
     },
   }
